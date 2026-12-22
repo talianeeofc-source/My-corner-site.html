@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6fc">
+  <meta name="description" content="My Corner Creative Studio — um espaço para criatividade, arte e ideias.">
+  <title>My Corner | Creative Studio</title>
+  <style>
+    :root {
+      --lavender: #b9a7d8;
+      --lavender-dark: #79658f;
+      --lavender-pale: #f1edf7;
+      --silver: #c8c8d0;
+      --ink: #302b38;
+      --muted: #77717f;
+      --white: #fff;
+      --page: #fbfaff;
+      --shadow: 0 14px 40px rgba(70, 53, 91, .08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, video { max-width: 100%; display: block; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .top-line {
+      height: 4px;
+      background: linear-gradient(90deg, var(--lavender), #fff, var(--silver), var(--lavender));
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251, 250, 255, .94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200, 200, 208, .55);
+    }
+    .nav-wrap {
+      max-width: 1080px;
+      margin: auto;
+      min-height: 70px;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      letter-spacing: .08em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--lavender-dark); }
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a {
+      color: var(--muted);
+      font-size: .86rem;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--lavender-dark); }
+
+    .hero {
+      max-width: 1080px;
+      margin: auto;
+      padding: 82px 22px 76px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 52px;
+    }
+    .eyebrow {
+      color: var(--lavender-dark);
+      font-size: .72rem;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 15px 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      line-height: 1.03;
+      letter-spacing: -.045em;
+    }
+    h1 em { color: var(--lavender-dark); font-weight: 400; }
+    .hero-copy {
+      max-width: 470px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 47px;
+      padding: 12px 21px;
+      border-radius: 999px;
+      border: 1px solid var(--lavender);
+      background: var(--lavender-dark);
+      color: white;
+      font-size: .88rem;
+      font-weight: 600;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .button.secondary { background: transparent; color: var(--lavender-dark); }
+
+    .hero-art {
+      min-height: 360px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border-radius: 48% 48% 28px 28px;
+      background: linear-gradient(145deg, #eee8f6, #fff 58%, #e6e4eb);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-art::before, .hero-art::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(121, 101, 143, .25);
+      border-radius: 50%;
+      width: 250px;
+      height: 250px;
+    }
+    .hero-art::after { width: 310px; height: 310px; }
+    .hero-mark {
+      position: relative;
+      z-index: 1;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(200,200,208,.9);
+      color: var(--lavender-dark);
+      font: 3.7rem Georgia, serif;
+      letter-spacing: -.08em;
+      box-shadow: 0 10px 35px rgba(70,53,91,.08);
+    }
+    .sparkle { position: absolute; color: #a99abf; font-size: 1.3rem; }
+    .sparkle.one { top: 22%; left: 19%; }
+    .sparkle.two { bottom: 20%; right: 17%; font-size: 1.8rem; }
+    .sparkle.three { top: 18%; right: 23%; font-size: .9rem; }
+
+    section { scroll-margin-top: 85px; }
+    .section {
+      max-width: 1080px;
+      margin: auto;
+      padding: 66px 22px;
+    }
+    .section-heading { text-align: center; margin-bottom: 34px; }
+    .section-heading h2 {
+      margin: 8px 0 10px;
+      font: 400 clamp(2rem, 4vw, 2.8rem) Georgia, serif;
+    }
+    .section-heading p { color: var(--muted); margin-bottom: 0; }
+    .about {
+      background: var(--lavender-pale);
+      border-top: 1px solid #e7e0ef;
+      border-bottom: 1px solid #e7e0ef;
+    }
+    .about-inner {
+      max-width: 790px;
+      margin: auto;
+      text-align: center;
+    }
+    .about-inner p { color: var(--muted); font-size: 1rem; }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .work-card {
+      overflow: hidden;
+      border: 1px solid #e7e3ed;
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 8px 24px rgba(70,53,91,.045);
+    }
+    .work-image {
+      min-height: 205px;
+      aspect-ratio: 4 / 3;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: linear-gradient(135deg, #e9e1f2, #faf8fc 55%, #dedde5);
+      color: var(--lavender-dark);
+      text-align: center;
+      font: 1.25rem Georgia, serif;
+    }
+    .work-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 205px;
+      object-fit: cover;
+    }
+    .work-info { padding: 17px 18px 19px; }
+    .work-info h3 { margin-bottom: 4px; font: 1.15rem Georgia, serif; }
+    .work-info p { margin: 0; color: var(--muted); font-size: .84rem; }
+
+    .videos { background: #f4f1f8; }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .video-card {
+      padding: 12px;
+      background: white;
+      border: 1px solid #e5e0eb;
+      border-radius: var(--radius);
+    }
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #211d27;
+      border-radius: 14px;
+    }
+    .video-card h3 { margin: 13px 4px 3px; font: 1.1rem Georgia, serif; }
+    .video-card p { margin: 0 4px 4px; color: var(--muted); font-size: .84rem; }
+
+    .contact-box {
+      max-width: 720px;
+      margin: auto;
+      padding: 38px 24px;
+      text-align: center;
+      border: 1px solid var(--silver);
+      border-radius: 28px;
+      background: linear-gradient(145deg, white, #f2eef8);
+      box-shadow: var(--shadow);
+    }
+    .contact-box p { color: var(--muted); }
+    footer {
+      padding: 25px 20px;
+      border-top: 1px solid #e6e1eb;
+      text-align: center;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    footer strong { color: var(--lavender-dark); font-family: Georgia, serif; letter-spacing: .08em; }
+
+    @media (max-width: 720px) {
+      .nav-wrap { align-items: flex-start; flex-direction: column; gap: 9px; }
+      nav { width: 100%; gap: 16px; overflow-x: auto; padding-bottom: 3px; }
+      nav a { white-space: nowrap; font-size: .8rem; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 55px; }
+      .hero-art { min-height: 280px; }
+      .hero-mark { width: 150px; height: 150px; font-size: 3rem; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .work-image, .work-image img { min-height: 150px; }
+      .work-info { padding: 13px; }
+      .video-grid { grid-template-columns: 1fr; }
+      .section { padding: 52px 18px; }
+    }
+    @media (max-width: 390px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .hero { padding-left: 18px; padding-right: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-line"></div>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#inicio">MY <span>CORNER</span></a>
+      <nav aria-label="Menu principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div>
+        <div class="eyebrow">Creative Studio</div>
+        <h1>Um cantinho<br>para a <em>criatividade.</em></h1>
+        <p class="hero-copy">Bem-vindo(a) à My Corner: um espaço onde ideias ganham forma através da arte, do design e da criatividade.</p>
+        <div class="actions">
+          <a class="button" href="#portfolio">Conheça meu trabalho</a>
+          <a class="button secondary" href="#sobre">Sobre o estúdio</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Símbolo decorativo da My Corner">
+        <span class="sparkle one">✧</span>
+        <span class="sparkle two">✦</span>
+        <span class="sparkle three">✧</span>
+        <div class="hero-mark">MC</div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="section">
+        <div class="about-inner">
+          <div class="eyebrow">Um pouco sobre nós</div>
+          <h2 style="font:400 clamp(2rem,4vw,2.8rem) Georgia,serif;margin:9px 0 15px">Criatividade em cada detalhe.</h2>
+          <p>A My Corner é um cantinho criativo dedicado a explorar ideias e transformar inspiração em projetos visuais. Aqui você encontra trabalhos de design, ilustração, fotografia e edição de vídeo, reunidos com carinho em um só lugar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="section-heading">
+        <div class="eyebrow">Galeria criativa</div>
+        <h2>Meu portfólio</h2>
+        <p>Uma seleção de criações e projetos.</p>
+      </div>
+      <div class="portfolio-grid">
+        <article class="work-card">
+          <div class="work-image">Sua arte 01</div>
+          <div class="work-info"><h3>Ilustração</h3><p>Desenhos e criações autorais</p></div>
+        </article>
+        <article class="work-card">
+          <div class="work-image">Sua arte 02</div>
+          <div class="work-info"><h3>Design</h3><p>Ideias e composições visuais</p></div>
+        </article>
+        <article class="work-card">
+          <div class="work-image">Sua foto 01</div>
+          <div class="work-info"><h3>Fotografia</h3><p>Olhares e momentos editados</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="videos" id="videos">
+      <div class="section">
+        <div class="section-heading">
+          <div class="eyebrow">Em movimento</div>
+          <h2>Vídeos e edições</h2>
+          <p>Projetos audiovisuais criados e editados.</p>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <video controls preload="metadata">
+              <source src="video-01.mp4" type="video/mp4">
+              Seu navegador não consegue reproduzir este vídeo.
+            </video>
+            <h3>Projeto em vídeo 01</h3>
+            <p>Substitua pelo nome do seu trabalho.</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata">
+              <source src="video-02.mp4" type="video/mp4">
+              Seu navegador não consegue reproduzir este vídeo.
+            </video>
+            <h3>Projeto em vídeo 02</h3>
+            <p>Substitua pelo nome do seu trabalho.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="contact-box">
+        <div class="eyebrow">Obrigada pela visita</div>
+        <h2 style="font:400 clamp(2rem,4vw,2.7rem) Georgia,serif;margin:10px 0">Vamos continuar criando?</h2>
+        <p>Este é o espaço da My Corner. Em breve, mais projetos e novidades por aqui.</p>
+        <a class="button secondary" href="#inicio">Voltar ao início</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>MY CORNER</strong><br>
+    Creative Studio · Feito com criatividade.
+  </footer>
+</body>
+</html>
